@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.example</groupId>
+		<artifactId>sandboxed-java-in-java</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>sandboxed-calculator-host</artifactId>
+	<name>sandboxed-calculator-host</name>
+	<description>Runs the sandboxed calculator via Endive and exposes it as a MethodHandle</description>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>run.endive</groupId>
+				<artifactId>bom</artifactId>
+				<version>${endive.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<dependency>
+			<groupId>run.endive</groupId>
+			<artifactId>runtime</artifactId>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.14.0</version>
+			</plugin>
+			<plugin>
+				<groupId>run.endive</groupId>
+				<artifactId>endive-compiler-maven-plugin</artifactId>
+				<version>${endive.version}</version>
+				<executions>
+					<execution>
+						<id>compile-calculator</id>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<name>com.example.sandbox.host.CalculatorWasm</name>
+							<wasmFile>../guest/target/sandboxed-calculator-guest.js.wasm</wasmFile>
+							<interpreterFallback>WARN</interpreterFallback>
+							<moduleInterface>com.example.sandbox.host.CalculatorWrapper</moduleInterface>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
